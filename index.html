@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>N R Agarwal — Video & Links Hub</title>
+    <meta
+      name="description"
+      content="N R Agarwal Industries Limited — QR-accessible video & links hub."
+    />
+    <meta name="theme-color" content="#A5000B" />
+
+    <style>
+      /* =========================
+       BRAND THEME
+       ========================= */
+      :root {
+        --brand-red: #a5000b;
+        --brand-black: #000000;
+        --bg: #f7f7f7;
+        --card: #ffffff;
+        --muted: #666666;
+        --accent: var(--brand-black);
+        --radius: 14px;
+        --gap: 14px;
+        font-family: "Cambria", "Georgia", "Times New Roman", serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--accent);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        line-height: 1.45;
+      }
+
+      .container {
+        max-width: 980px;
+        margin: 20px auto 32px auto;
+        padding: 16px;
+      }
+
+      /* =========================
+       HEADER + LOGO
+       ========================= */
+      header {
+        display: flex;
+        gap: 16px;
+        align-items: center;
+        margin-bottom: 16px;
+        padding-bottom: 10px;
+        border-bottom: 3px solid var(--brand-red);
+      }
+
+      /* Logo image from local file:
+       NR LOGO_page-0001(1)-Photoroom.png (same folder as this HTML)
+    */
+      .logo {
+        flex: 0 0 auto;
+        height: 64px; /* controls logo height */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 2px;
+        background: #ffffff;
+        border-radius: 10px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+      }
+
+      .logo-img {
+        height: 100%;
+        width: auto;
+        display: block;
+        object-fit: contain; /* keeps aspect ratio of your PNG */
+      }
+
+      .header-stack {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+      }
+
+      .brand-name {
+        margin: 0;
+        font-size: 1.1rem;
+        font-weight: 700;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+
+      .brand-name span {
+        color: var(--brand-red);
+      }
+
+      .brand-sub {
+        margin: 0;
+        font-size: 0.95rem;
+        font-weight: 600;
+        letter-spacing: 1px;
+        color: var(--brand-black);
+      }
+
+      .lead {
+        margin: 6px 0 0 0;
+        color: var(--muted);
+        font-size: 0.93rem;
+      }
+
+      /* =========================
+       CARDS / GRID
+       ========================= */
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--gap);
+        margin-top: 14px;
+      }
+
+      @media (min-width: 760px) {
+        .grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      .card {
+        background: var(--card);
+        border-radius: var(--radius);
+        padding: 12px;
+        box-shadow: 0 6px 18px rgba(10, 10, 10, 0.04);
+        border: 1px solid rgba(0, 0, 0, 0.04);
+        position: relative;
+      }
+
+      .card::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        border-radius: var(--radius) 0 0 var(--radius);
+        background: linear-gradient(to bottom, var(--brand-red), #700008);
+        opacity: 0.9;
+      }
+
+      .card-inner {
+        margin-left: 6px; /* to offset the red strip */
+      }
+
+      .section-title {
+        margin: 0 0 8px 0;
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--brand-red);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+      }
+
+      /* =========================
+       VIDEO THUMBNAILS
+       ========================= */
+      .thumb {
+        position: relative;
+        border-radius: 10px;
+        overflow: hidden;
+        cursor: pointer;
+        background: #000;
+        min-height: 120px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .thumb img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .play {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        background: rgba(0, 0, 0, 0.55);
+        border-radius: 999px;
+        padding: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+      }
+
+      .meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-top: 10px;
+      }
+
+      .title {
+        font-weight: 600;
+        font-size: 0.98rem;
+      }
+
+      .small {
+        font-size: 0.86rem;
+        color: var(--muted);
+      }
+
+      .badge-red {
+        display: inline-block;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--brand-red);
+        color: #fff;
+        font-size: 0.75rem;
+        font-weight: 600;
+      }
+
+      /* =========================
+       BUTTONS & LINKS
+       ========================= */
+      .links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 8px;
+      }
+
+      .btn {
+        background: #ffffff;
+        border: 1px solid rgba(0, 0, 0, 0.08);
+        padding: 8px 12px;
+        border-radius: 999px;
+        text-decoration: none;
+        color: var(--accent);
+        font-weight: 600;
+        font-size: 0.9rem;
+      }
+
+      .btn-primary {
+        background: var(--brand-red);
+        border-color: var(--brand-red);
+        color: #ffffff;
+      }
+
+      .btn-outline {
+        border-style: dashed;
+      }
+
+      .btn:hover {
+        filter: brightness(0.97);
+      }
+
+      footer {
+        margin-top: 20px;
+        text-align: center;
+        color: var(--muted);
+        font-size: 0.86rem;
+      }
+
+      .note {
+        font-size: 0.85rem;
+        color: var(--muted);
+        margin-top: 8px;
+      }
+
+      /* =========================
+       LIGHTBOX
+       ========================= */
+      .lb {
+        position: fixed;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.65);
+        z-index: 9999;
+        padding: 18px;
+      }
+
+      .lb.open {
+        display: flex;
+      }
+
+      .lb .frame {
+        width: 100%;
+        max-width: 980px;
+      }
+
+      .lb iframe,
+      .lb video {
+        width: 100%;
+        height: 56vw;
+        max-height: 62vh;
+        border-radius: 10px;
+        background: #000;
+      }
+
+      @media (min-width: 980px) {
+        .lb iframe,
+        .lb video {
+          height: 55vh;
+        }
+      }
+
+      .close {
+        position: absolute;
+        right: 18px;
+        top: 18px;
+        background: #fff;
+        border-radius: 999px;
+        padding: 8px;
+        border: 0;
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+        cursor: pointer;
+        font-size: 18px;
+        line-height: 1;
+      }
+
+      /* Focus state for keyboard users */
+      .video-card:focus {
+        outline: 3px solid rgba(165, 0, 11, 0.25);
+        outline-offset: 4px;
+        border-radius: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <!-- =========================
+         HEADER
+         ========================= -->
+      <header>
+        <div class="logo">
+          <!-- your local PNG logo, same folder as this HTML -->
+          <img
+            src="NR LOGO_page-0001(1)-Photoroom.png"
+            alt="N R Agarwal Industries Limited"
+            class="logo-img"
+          />
+        </div>
+
+        <div class="header-stack">
+          <h1 class="brand-name">N R AGARWAL <span>INDUSTRIES</span></h1>
+          <p class="brand-sub">LIMITED</p>
+          <p class="lead">
+            Scan the QR to access company videos, product tours and quick links.
+          </p>
+        </div>
+      </header>
+
+      <!-- =========================
+         MAIN CONTENT
+         ========================= -->
+      <main>
+        <!-- RED SECTION TITLE BAR -->
+        <div style="margin-top: 4px; margin-bottom: 6px">
+          <span class="badge-red">VIDEOS</span>
+        </div>
+
+        <section class="grid" id="videoGrid">
+          <!-- ========== YOUTUBE CARD ==========-->
+          <article
+            class="card video-card"
+            tabindex="0"
+            role="button"
+            data-type="youtube"
+            data-id="LelYN9yOv1I"
+            data-title="Company Overview"
+          >
+            <div class="card-inner">
+              <h2 class="section-title">Company Overview</h2>
+              <div class="thumb" aria-hidden="true">
+                <img
+                  alt="Company overview video"
+                  loading="lazy"
+                  src="https://img.youtube.com/vi/LelYN9yOv1I/hqdefault.jpg"
+                />
+                <div class="play" aria-hidden="true">
+                  <svg
+                    width="34"
+                    height="34"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden
+                  >
+                    <path d="M8 5v14l11-7L8 5z" fill="#fff" />
+                  </svg>
+                </div>
+              </div>
+              <div class="meta">
+                <div>
+                  <div class="small">YouTube • 2:33</div>
+                </div>
+                <span class="badge-red">HD</span>
+              </div>
+            </div>
+          </article>
+          <article
+            class="card video-card"
+            tabindex="0"
+            role="button"
+            data-type="youtube"
+            data-id="zN4x7ek7hCk"
+            data-title="Company Overview"
+          >
+            <div class="card-inner">
+              <h2 class="section-title">NRAIL 2024</h2>
+              <div class="thumb" aria-hidden="true">
+                <img
+                  alt="Company overview video"
+                  loading="lazy"
+                  src="https://img.youtube.com/vi/zN4x7ek7hCk/hqdefault.jpg"
+                />
+                <div class="play" aria-hidden="true">
+                  <svg
+                    width="34"
+                    height="34"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden
+                  >
+                    <path d="M8 5v14l11-7L8 5z" fill="#fff" />
+                  </svg>
+                </div>
+              </div>
+              <div class="meta">
+                <div>
+                  <div class="small">YouTube • 3:09</div>
+                </div>
+                <span class="badge-red">HD</span>
+              </div>
+            </div>
+          </article>
+          <article
+            class="card video-card"
+            tabindex="0"
+            role="button"
+            data-type="youtube"
+            data-id="Qb93rSb5PGc"
+            data-title="Company Overview"
+          >
+            <div class="card-inner">
+              <h2 class="section-title"> NRAIL An Incredible Journey </h2>
+              <div class="thumb" aria-hidden="true">
+                <img
+                  alt="Company overview video"
+                  loading="lazy"
+                  src="https://img.youtube.com/vi/Qb93rSb5PGc/hqdefault.jpg"
+                />
+                <div class="play" aria-hidden="true">
+                  <svg
+                    width="34"
+                    height="34"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden
+                  >
+                    <path d="M8 5v14l11-7L8 5z" fill="#fff" />
+                  </svg>
+                </div>
+              </div>
+              <div class="meta">
+                <div>
+                  <div class="small">YouTube • 4:57</div>
+                </div>
+                <span class="badge-red">HD</span>
+              </div>
+            </div>
+          </article>
+          <article
+            class="card video-card"
+            tabindex="0"
+            role="button"
+            data-type="youtube"
+            data-id="rR9xtTh-Uyc"
+            data-title="Company Overview"
+          >
+            <div class="card-inner">
+              <h2 class="section-title"> NRAIL Future Ready 2025 </h2>
+              <div class="thumb" aria-hidden="true">
+                <img
+                  alt="Company overview video"
+                  loading="lazy"
+                  src="https://img.youtube.com/vi/rR9xtTh-Uyc/hqdefault.jpg"
+                />
+                <div class="play" aria-hidden="true">
+                  <svg
+                    width="34"
+                    height="34"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden
+                  >
+                    <path d="M8 5v14l11-7L8 5z" fill="#fff" />
+                  </svg>
+                </div>
+              </div>
+              <div class="meta">
+                <div>
+                  <div class="small">YouTube • 9:09</div>
+                </div>
+                <span class="badge-red">HD</span>
+              </div>
+            </div>
+          </article>
+          <!-- ========== SELF-HOSTED MP4 CARD (COPY & EDIT) ==========
+             Place your MP4 inside a /videos folder, e.g. videos/product-tour.mp4
+        -->
+        <article class="card video-card" tabindex="0" role="button"
+         data-type="youtube" data-id="3Gk0ZB1XXX8" data-title="Product Tour">
+  <div class="card-inner">
+    <h2 class="section-title"> NRAIL at Paperex 2025 </h2>
+
+    <div class="thumb" aria-hidden="true">
+      <img alt="Product Tour video"
+           src="https://img.youtube.com/vi/3Gk0ZB1XXX8/hqdefault.jpg" />
+      <div class="play">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none">
+          <path d="M8 5v14l11-7L8 5z" fill="#fff"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="meta">
+      <div class="small">YouTube • 1:54</div>
+      <span class="badge-red">HD</span>
+    </div>
+  </div>
+</article>
+
+
+
+        <!-- ANOTHER RED LABEL SECTION -->
+        <!-- RED SECTION LABEL -->
+<div style="margin-top:22px;margin-bottom:6px;">
+  <span class="badge-red">Coffee Table Book</span>
+</div>
+
+<section class="card">
+  <div class="card-inner">
+    <h2 class="section-title">Company Coffee Table Book</h2>
+    
+    <p style="margin:6px 0 14px 0; color:var(--muted);">
+      Access the complete digital booklet with detailed company information, 
+      products, achievements, and insights.
+    </p>
+
+    <a class="btn btn-primary" 
+       href="https://simplebooklet.com/untitled311" 
+       target="_blank" 
+       rel="noopener noreferrer">
+      Open E-Book
+    </a>
+
+    <p class="note">
+      The booklet opens in a mobile-friendly viewer. Ensure stable internet for best loading.
+    </p>
+  </div>
+</section>
+
+      </main>
+
+      <footer>
+        <div>© N R Agarwal Industries Limited</div>
+      </footer>
+    </div>
+
+    <!-- =========================
+       LIGHTBOX
+       ========================= -->
+    <div class="lb" id="lightbox" aria-hidden="true">
+      <button class="close" id="lbClose" aria-label="Close">&times;</button>
+      <div class="frame" id="lightboxFrame"></div>
+    </div>
+
+    <script>
+      (function () {
+        const lb = document.getElementById("lightbox");
+        const lbFrame = document.getElementById("lightboxFrame");
+        const lbClose = document.getElementById("lbClose");
+
+        function openLightboxHtml(html) {
+          lbFrame.innerHTML = html;
+          lb.classList.add("open");
+          lb.setAttribute("aria-hidden", "false");
+          document.body.style.overflow = "hidden";
+        }
+
+        function closeLightbox() {
+          lb.classList.remove("open");
+          lb.setAttribute("aria-hidden", "true");
+          lbFrame.innerHTML = "";
+          document.body.style.overflow = "";
+        }
+
+        lbClose.addEventListener("click", closeLightbox);
+        lb.addEventListener("click", (e) => {
+          if (e.target === lb) closeLightbox();
+        });
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") closeLightbox();
+        });
+
+        document.querySelectorAll(".video-card").forEach((card) => {
+          function handleOpen() {
+            const type = card.dataset.type;
+            const title = card.dataset.title || "";
+            if (type === "youtube") {
+              const id = card.dataset.id;
+              const src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(
+                id
+              )}?autoplay=1&rel=0&modestbranding=1`;
+              const iframe = `<iframe title="${escapeHtml(
+                title
+              )}" src="${src}" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+              openLightboxHtml(iframe);
+            } else if (type === "mp4") {
+              const src = card.dataset.src;
+              const video = `<video controls playsinline autoplay><source src="${escapeHtml(
+                src
+              )}" type="video/mp4">Your browser does not support video playback.</video>`;
+              openLightboxHtml(video);
+            } else {
+              const href = card.dataset.href;
+              if (href) window.open(href, "_blank", "noopener");
+            }
+          }
+          card.addEventListener("click", handleOpen);
+          card.addEventListener("keydown", (e) => {
+            if (e.key === "Enter" || e.key === " ") {
+              e.preventDefault();
+              handleOpen();
+            }
+          });
+        });
+
+        function escapeHtml(text) {
+          return String(text).replace(
+            /[&<>"']/g,
+            (s) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              }[s])
+          );
+        }
+      })();
+    </script>
+  </body>
+</html>
